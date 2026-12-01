@@ -101,12 +101,15 @@ Statement* Parser::parseLet(TokenStream& tokens,
   auto expr = parseExpression(tokens);
 
   // TODO: create a corresponding stmt and return it.
+  return new PrintStatement(originLine, expr);
+  
 }
 
 Statement* Parser::parsePrint(TokenStream& tokens,
                               const std::string& originLine) const {
   auto expr = parseExpression(tokens);
   // TODO: create a corresponding stmt and return it.
+  return new PrintStatement(originLine, expr);
 }
 
 Statement* Parser::parseInput(TokenStream& tokens,
@@ -137,6 +140,7 @@ Statement* Parser::parseGoto(TokenStream& tokens,
 
   int targetLine = parseLiteral(lineToken);
   // TODO: create a corresponding stmt and return it.
+  return new InputStatement(originLine, std::move(varName));
 }
 
 Statement* Parser::parseIf(TokenStream& tokens,
@@ -186,6 +190,7 @@ Statement* Parser::parseIf(TokenStream& tokens,
   int targetLine = parseLiteral(lineToken);
 
   // TODO: create a corresponding stmt and return it.
+  return new IfStatement(originLine, leftExpr, op, rightExpr, targetLine);
 }
 
 Statement* Parser::parseRem(TokenStream& tokens,
@@ -195,11 +200,13 @@ Statement* Parser::parseRem(TokenStream& tokens,
     throw BasicError("SYNTAX ERROR");
   }
   // TODO: create a corresponding stmt and return it.
+ return new RemStatement(originLine, std::move(comment));
 }
 
 Statement* Parser::parseEnd(TokenStream& tokens,
                             const std::string& originLine) const {
   // TODO: create a corresponding stmt and return it.
+  return new EndStatement(originLine);
 }
 
 Expression* Parser::parseExpression(TokenStream& tokens) const {
