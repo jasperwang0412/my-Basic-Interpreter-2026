@@ -125,6 +125,7 @@ Statement* Parser::parseInput(TokenStream& tokens,
 
   std::string varName = varToken->text;
   // TODO: create a corresponding stmt and return it.
+  return new InputStatement(originLine, std::move(varName));
 }
 
 Statement* Parser::parseGoto(TokenStream& tokens,
@@ -140,7 +141,7 @@ Statement* Parser::parseGoto(TokenStream& tokens,
 
   int targetLine = parseLiteral(lineToken);
   // TODO: create a corresponding stmt and return it.
-  return new InputStatement(originLine, std::move(varName));
+  return new GotoStatement(originLine, targetLine);
 }
 
 Statement* Parser::parseIf(TokenStream& tokens,
@@ -200,7 +201,7 @@ Statement* Parser::parseRem(TokenStream& tokens,
     throw BasicError("SYNTAX ERROR");
   }
   // TODO: create a corresponding stmt and return it.
- return new RemStatement(originLine, std::move(comment));
+ return new RemStatement(originLine, remInfo->text);
 }
 
 Statement* Parser::parseEnd(TokenStream& tokens,
