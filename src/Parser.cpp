@@ -101,7 +101,7 @@ Statement* Parser::parseLet(TokenStream& tokens,
   auto expr = parseExpression(tokens);
 
   // TODO: create a corresponding stmt and return it.
-  return new PrintStatement(originLine, expr);
+  return new LetStatement(originLine, std::move(varName), expr);
   
 }
 
