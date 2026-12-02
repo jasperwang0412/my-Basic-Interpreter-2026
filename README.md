@@ -163,3 +163,4 @@ OJ 评测会有另外的 20 个高强度隐藏测试点。
 感谢 23' ACM [@李林璋](https://github.com/Seven-Streams)，[@王思瀚](https://github.com/leowang000)，[@李方可](https://github.com/algebraic-arima) 提供的代码实现参考。
 
 感谢 25' ACM [@卓翔](https://github.com/zxsheather)，[@葛仁澍](https://github.com/TOmorrowarc1) 对本项目的重构。
+这是ACM班2026年大一大作业
