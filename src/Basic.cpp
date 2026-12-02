@@ -48,7 +48,6 @@ int main() {
         } else if (firstToken->type == TokenType::HELP) {
           tokens.get();
           if (!tokens.empty()) throw BasicError("SYNTAX ERROR");
-          printHelp();
           continue;
         } else if (firstToken->type == TokenType::GOTO ||
                    firstToken->type == TokenType::IF) {
